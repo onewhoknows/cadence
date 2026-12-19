@@ -1,0 +1,47 @@
+{
+  "name": "@onewhoknows/cadence",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "author": "https://github.com/onewhoknows",
+  "homepage": "https://github.com/onewhoknows/cadence#readme",
+  "description": "debounce() fires after someone stops doing something (e.g., done typing or dragging) and rafSchedule() fires on the next animation frame and coalesces bursts (e.g., bound to scroll and/or drag event)",
+  "bugs": {
+    "url": "https://github.com/onewhoknows/cadence/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onewhoknows/cadence.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "!src/**/*.test.ts",
+    "vitest/badge.svg",
+    "vitest/vitest.config.ts"
+  ],
+  "scripts": {
+    "prepublishOnly": "npm run build",
+    "pack": "npm run build && scripts lib:pack",
+    "lib:build": "scripts lib:build src/index.ts",
+    "git:push": "npm run build && scripts git:push",
+    "build": "npm run lib:build && scripts test:build"
+  },
+  "devDependencies": {
+    "@onewhoknows/scripts": "^1.0.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.0.0",
+    "esbuild": "^0.28.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^7.0.0",
+    "vitest": "^5.0.0"
+  }
+}
